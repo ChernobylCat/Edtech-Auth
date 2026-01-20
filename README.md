@@ -1,54 +1,42 @@
-# Glacial Chromosphere - EdTech Auth System
+﻿# Edtech-Auth
 
-> 🔐 **Clerk-like Authentication** - A production-ready Rust authentication system for EdTech LMS with WebAuthn, TOTP, and organization management.
-
-## 📋 Overview
-
-Glacial Chromosphere provides a complete authentication solution for EdTech platforms featuring multi-factor authentication, organization hierarchies, and Excel-based user provisioning.
+> **Secure Authentication Service** - Production-ready Rust authentication system for EdTech LMS.
 
 ---
+
+**Edtech-Auth** provides a complete authentication solution for EdTech platforms featuring multi-factor authentication, organization hierarchies, and Excel-based user provisioning.
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|------------|---------|
-| `axum` 0.7 | Web framework |
-| `sqlx` 0.7 | PostgreSQL async |
-| `jsonwebtoken` | JWT tokens |
-| `argon2` | Password hashing |
-| `ed25519-dalek` | Signing |
-| `webauthn-rs` | Passkeys (optional) |
-| `totp-rs` | TOTP MFA (optional) |
-
----
+| Technology        | Purpose             |
+|-------------------|---------------------|
+| `axum` 0.7        | Web framework       |
+| `sqlx` 0.7        | PostgreSQL async    |
+| `jsonwebtoken`    | JWT tokens          |
+| `argon2`          | Password hashing    |
+| `ed25519-dalek`   | Signing             |
+| `webauthn-rs`     | Passkeys (optional) |
+| `totp-rs`         | TOTP MFA (optional) |
 
 ## ✨ Features
 
-- 🔒 Secure password hashing (Argon2)
-- 🎟️ JWT-based sessions
-- 🔑 WebAuthn/Passkeys support
-- 📱 TOTP two-factor auth
-- 🏢 Organization management
-- 📊 Excel user import (`calamine`)
-- ⏱️ Constant-time comparisons
-
----
+- 🔒 **Secure**         : Argon2 password hashing & constant-time comparisons.
+- 🎟️ **Session**        : JWT-based stateless authentication.
+- 🔑 **MFA**            : WebAuthn/Passkeys & TOTP support.
+- 🏢 **Multi-tenant**   : Organization management.
+- 📊 **Import**         : Excel user provisioning.
 
 ## 📁 Project Structure
 
 ```
-glacial-chromosphere/
-└── edtech-auth/
+Edtech-Auth/
+└── edtech-auth/    # Main Rust crate
     ├── src/
     │   ├── main.rs
-    │   ├── routes/         # API endpoints
-    │   ├── auth/           # Auth middleware
-    │   ├── models/         # Data types
-    │   └── db/             # Database layer
+    │   ├── routes/
+    │   └── ...
     └── Cargo.toml
 ```
-
----
 
 ## 🚀 Getting Started
 
@@ -56,7 +44,7 @@ glacial-chromosphere/
 cd edtech-auth
 
 # Setup database
-export DATABASE_URL="postgres://..."
+export DATABASE_URL="postgres://user:pass@localhost:5432/auth_db"
 
 # Run migrations
 sqlx migrate run
@@ -64,19 +52,6 @@ sqlx migrate run
 # Start server
 cargo run --release
 ```
-
----
-
-## 🔧 Features
-
-```toml
-[features]
-default = []
-passkeys = ["webauthn-rs"]
-totp = ["totp-rs"]
-```
-
----
 
 ## 📄 License
 MIT
