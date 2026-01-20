@@ -1,0 +1,18 @@
+# Dependencies
+/target
+
+# Environment
+.env
+.env.local
+
+# Keys - NEVER commit private key!
+keys/private.pem
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
